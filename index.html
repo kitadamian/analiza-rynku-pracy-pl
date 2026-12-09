@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analiza Rynku Pracy w Polsce - Portal Analityczny</title>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --border-color: #dee2e6;
+            --accent: #0d6efd;
+            --accent-hover: #0b5ed7;
+            --success: #198754;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-card: #2d2d2d;
+            --text-primary: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --border-color: #495057;
+            --accent: #3d8bfd;
+            --accent-hover: #6ea8fe;
+            --shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--accent) 0%, #6610f2 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        nav {
+            background: var(--bg-secondary);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-box {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: rgba(25, 135, 84, 0.1);
+            border-left: 4px solid var(--success);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: var(--bg-card);
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table th {
+            background: var(--accent);
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 5px 5px 0 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0 5px 5px 5px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .chart-container {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin: 1rem 0;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+            height: 300px;
+            padding: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--accent), var(--accent-hover));
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            transition: all 0.3s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 0.5rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .bar:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .author-info {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .author-info a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .author-info a:hover {
+            text-decoration: underline;
+        }
+
+        .source-list {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table {
+                font-size: 0.85rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.5rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .bar-chart {
+                height: 200px;
+            }
+        }
+
+        .accordion {
+            margin: 1rem 0;
+        }
+
+        .accordion-item {
+            background: var(--bg-card);
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 1rem;
+            cursor: pointer;
+            background: var(--bg-secondary);
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-header:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .accordion-content {
+            padding: 0 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .accordion-content.active {
+            padding: 1rem;
+            max-height: 2000px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">📊 Analiza Rynku Pracy</div>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙 Tryb ciemny</button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#statystyki">Statystyki</a></li>
+                <li><a href="#bezrobocie">Bezrobocie</a></li>
+                <li><a href="#demografia">Demografia</a></li>
+                <li><a href="#porady">Porady</a></li>
+                <li><a href="#wsparcie">Wsparcie</a></li>
+                <li><a href="#porownanie">Porównanie</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="statystyki">
+            <h2>📈 Aktualne Statystyki Rynku Pracy</h2>
+            <div class="info-box">
+                <strong>Źródło danych:</strong> Główny Urząd Statystyczny (GUS), Eurostat, Ministerstwo Rodziny i Polityki Społecznej. 
+                Dane aktualne na podstawie najnowszych dostępnych raportów (2024-2025).
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Stopa bezrobocia rejestrowanego</div>
+                    <div class="stat-value">5.1%</div>
+                    <div class="stat-label">Stan na koniec 2024 r. (GUS)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Liczba bezrobotnych zarejestrowanych</div>
+                    <div class="stat-value">~830 tys.</div>
+                    <div class="stat-label">Osób w ewidencji urzędów pracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Przeciętne wynagrodzenie</div>
+                    <div class="stat-value">7 236 zł</div>
+                    <div class="stat-label">Brutto miesięcznie (2024, GUS)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Liczba pracujących</div>
+                    <div class="stat-value">~17 mln</div>
+                    <div class="stat-label">Osób aktywnych zawodowo</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Ewolucja stopy bezrobocia w Polsce (2019-2024)</h3>
+                <div class="bar-chart">
+                    <div class="bar" style="height: 35%;">3.3%<span class="bar-label">2019</span></div>
+                    <div class="bar" style="height: 45%;">6.2%<span class="bar-label">2020</span></div>
+                    <div class="bar" style="height: 40%;">5.4%<span class="bar-label">2021</span></div>
+                    <div class="bar" style="height: 33%;">2.9%<span class="bar-label">2022</span></div>
+                    <div class="bar" style="height: 30%;">2.8%<span class="bar-label">2023</span></div>
+                    <div class="bar" style="height: 38%;">5.1%<span class="bar-label">2024</span></div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+                    Źródło: GUS, Eurostat
+                </p>
+            </div>
+        </section>
+
+        <section id="bezrobocie">
+            <h2>📉 Analiza Bezrobocia</h2>
+            
+            <div class="card">
+                <h3>Struktura bezrobocia według wieku</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 15%;">15%</div>
+                </div>
+                <p><strong>18-24 lata:</strong> Najwyższy wskaźnik bezrobocia (~15%). Młodzi ludzie często napotykają trudności z wejściem na rynek pracy.</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 8%;">8%</div>
+                </div>
+                <p><strong>25-34 lata:</strong> Umiarkowane bezrobocie (~8%). Grupa aktywna zawodowo, często zmieniająca pracę.</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 5%;">5%</div>
+                </div>
+                <p><strong>35-49 lat:</strong> Najniższy wskaźnik (~5%). Stabilna grupa zawodowa z doświadczeniem.</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 6%;">6%</div>
+                </div>
+                <p><strong>50+ lat:</strong> Wzrost bezrobocia (~6%). Trudności z ponownym zatrudnieniem, ageizm.</p>
+            </div>
+
+            <div class="card">
+                <h3>Najbardziej dotknięte bezrobociem regiony</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Województwo</th>
+                            <th>Stopa bezrobocia</th>
+                            <th>Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Warmińsko-mazurskie</td>
+                            <td>8.5%</td>
+                            <td>↗️ Wzrost</td>
+                        </tr>
+                        <tr>
+                            <td>Kujawsko-pomorskie</td>
+                            <td>7.8%</td>
+                            <td>→ Stabilne</td>
+                        </tr>
+                        <tr>
+                            <td>Lubelskie</td>
+                            <td>7.5%</td>
+                            <td>↘️ Spadek</td>
+                        </tr>
+                        <tr>
+                            <td>Podkarpackie</td>
+                            <td>7.2%</td>
+                            <td>→ Stabilne</td>
+                        </tr>
+                        <tr>
+                            <td>Wielkopolskie</td>
+                            <td>3.2%</td>
+                            <td>↘️ Spadek</td>
+                        </tr>
+                        <tr>
+                            <td>Małopolskie</td>
+                            <td>3.5%</td>
+                            <td>→ Stabilne</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 1rem; color: var(--text-secondary); font-size: 0.9rem;">
+                    Źródło: GUS, dane za 2024 r.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Uwaga:</strong> Stopa bezrobocia rejestrowanego różni się od stopy bezrobocia według BAEL (Badania Aktywności Ekonomicznej Ludności). 
+                BAEL stosuje szerszą definicję bezrobocia i daje bardziej miarodajne wyniki porównywalne z innymi krajami UE.
+            </div>
+        </section>
+
+        <section id="demografia">
+            <h2>👥 Statystyki Demograficzne</h2>
+            
+            <div class="card">
+                <h3>Struktura wiekowa rynku pracy</h3>
+                <ul>
+                    <li><strong>Populacja w wieku produkcyjnym (18-59/64 lata):</strong> ~23 mln osób</li>
+                    <li><strong>Udział w populacji:</strong> ~61%</li>
+                    <li><strong>Trend:</strong> Starzejące się społeczeństwo, kurcząca się populacja w wieku produkcyjnym</li>
+                    <li><strong>Prognoza do 2030:</strong> Spadek o ~1 mln osób w wieku produkcyjnym</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Kluczowe trendy demograficzne wpływające na rynek pracy</h3>
+                <ol>
+                    <li><strong>Starzenie się społeczeństwa</strong> - rosnący odsetek osób 50+ na rynku pracy</li>
+                    <li><strong>Niski przyrost naturalny</strong> - ograniczona podaż młodych pracowników</li>
+                    <li><strong>Emigracja zarobkowa</strong> - ubyłek квалифициowanych pracowników</li>
+                    <li><strong>Imigracja</strong> - napływ pracowników z Ukrainy i innych krajów (ok. 2 mln osób)</li>
+                    <li><strong>Wydłużanie wieku emerytalnego</strong> - więcej osób aktywnych zawodowo po 60. roku życia</li>
+                </ol>
+            </div>
+
+            <div class="info-box">
+                <strong>Ważne:</strong> Polska stoi przed wyzwaniem demograficznym. Prognozy GUS wskazują, że do 2050 r. 
+                liczba osób w wieku produkcyjnym może spaść o 4-5 mln, co wpłynie na dostępność pracowników i system emerytalny.
+            </div>
+        </section>
+
+        <section id="porady">
+            <h2>💡 Porady Praktyczne</h2>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'szukanie')">Szukanie pracy</button>
+                <button class="tab-btn" onclick="openTab(event, 'cv')">CV i list motywacyjny</button>
+                <button class="tab-btn" onclick="openTab(event, 'portfolio')">Portfolio</button>
+                <button class="tab-btn" onclick="openTab(event, 'rozmowa')">Rozmowa kwalifikacyjna</button>
+            </div>
+
+            <div id="szukanie" class="tab-content active">
+                <h3>Jak skutecznie szukać pracy?</h3>
+                <ol>
+                    <li><strong>Zdefiniuj cele zawodowe</strong> - określ jakie stanowiska i branże Cię interesują</li>
+                    <li><strong>Wykorzystaj wiele kanałów:</strong>
+                        <ul>
+                            <li>Portale pracy: Pracuj.pl, OLX Praca, LinkedIn, Indeed</li>
+                            <li>Urzędy pracy - oferty lokalne i krajowe</li>
+                            <li>Agencje pracy tymczasowej i doradztwa zawodowego</li>
+                            <li>Networking - spotkania branżowe, konferencje</li>
+                            <li>Social media - LinkedIn, grupy branżowe</li>
+                        </ul>
+                    </li>
+                    <li><strong>Dostosuj CV do każdej oferty</strong> - podkreślaj umiejętności wymagane w ogłoszeniu</li>
+                    <li><strong>Przygotuj się do rozmowy</strong> - badaj firmę, ćwicz odpowiedzi na typowe pytania</li>
+                    <li><strong>Bądź aktywny</strong> - wysyłaj aplikacje regularnie, nie czekaj na odpowiedź</li>
+                    <li><strong>Rozwijaj umiejętności</strong> - kursy online, certyfikaty, wolontariat</li>
+                </ol>
+            </div>
+
+            <div id="cv" class="tab-content">
+                <h3>Jak napisać skuteczne CV i list motywacyjny?</h3>
+                
+                <h4 style="margin-top: 1rem;">CV - najważniejsze zasady:</h4>
+                <ul>
+                    <li><strong>Zwięzłość</strong> - maksymalnie 2 strony</li>
+                    <li><strong>Przejrzystość</strong> - czytelny układ, wypunktowania</li>
+                    <li><strong>Dopasowanie</strong> - dostosuj do konkretnej oferty</li>
+                    <li><strong>Słowa kluczowe</strong> - używaj terminów z ogłoszenia</li>
+                    <li><strong>Osiągnięcia</strong> -量化uj wyniki (np. "zwiększenie sprzedaży o 20%")</li>
+                    <li><strong>Aktualność</strong> - usuwaj nieistotne doświadczenia sprzed 10+ lat</li>
+                </ul>
+
+                <h4 style="margin-top: 1.5rem;">List motywacyjny - struktura:</h4>
+                <ol>
+                    <li><strong>Nagłówek</strong> - Twoje dane, dane firmy, data</li>
+                    <li><strong>Wstęp</strong> - na jakie stanowisko aplikujesz, skąd dowiedziałeś się o ofercie</li>
+                    <li><strong>Rozwinięcie (2-3 akapity):</strong>
+                        <ul>
+                            <li>Dlaczego chcesz pracować w tej firmie</li>
+                            <li>Jakie masz kwalifikacje i doświadczenie</li>
+                            <li>Co możesz wnieść do organizacji</li>
+                        </ul>
+                    </li>
+                    <li><strong>Zakończenie</strong> - prośba o rozmowę, podziękowanie</li>
+                    <li><strong>Podpis</strong></li>
+                </ol>
+
+                <div class="success-box">
+                    <strong>💡 Wskazówka:</strong> List motywacyjny powinien być krótki (1 strona A4), konkretny i pokazywać, 
+                    dlaczego jesteś idealnym kandydatem dla tej firmy. Nie powtarzaj CV!
+                </div>
+            </div>
+
+            <div id="portfolio" class="tab-content">
+                <h3>Jak stworzyć skuteczne portfolio?</h3>
+                
+                <p><strong>Portfolio jest kluczowe dla:</strong> grafików, programistów, copywriterów, architektów, fotografów, nauczycieli, marketerów i wielu innych zawodów.</p>
+
+                <h4 style="margin-top: 1rem;">Elementy dobrego portfolio:</h4>
+                <ol>
+                    <li><strong>Wybór najlepszych projektów</strong> - 5-10 najlepszych prac, nie wszystko co zrobiłeś</li>
+                    <li><strong>Opis każdego projektu:</strong>
+                        <ul>
+                            <li> Cel i kontekst projektu</li>
+                            <li>Twoja rola i odpowiedzialności</li>
+                            <li>Użyte narzędzia i technologie</li>
+                            <li>Wyniki i osiągnięcia (jeśli możliwe - liczbowo)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Różnorodność</strong> - pokaż różne typy projektów i umiejętności</li>
+                    <li><strong>Profesjonalna prezentacja</strong> - czytelna strona internetowa lub PDF</li>
+                    <li><strong>Aktualność</strong> - regularnie dodawaj nowe prace</li>
+                </ol>
+
+                <h4 style="margin-top: 1.5rem;">Platformy do tworzenia portfolio:</h4>
+                <ul>
+                    <li><strong>Behance, Dribbble</strong> - dla grafików i designerów</li>
+                    <li><strong>GitHub</strong> - dla programistów</li>
+                    <li><strong>WordPress, Wix, Squarespace</strong> - własna strona</li>
+                    <li><strong>LinkedIn</strong> - sekcja "Polecane" i "Projekty"</li>
+                    <li><strong>Canva</strong> - do tworzenia portfolio PDF</li>
+                </ul>
+            </div>
+
+            <div id="rozmowa" class="tab-content">
+                <h3>Jak przygotować się do rozmowy kwalifikacyjnej?</h3>
+                
+                <h4>Przed rozmową:</h4>
+                <ul>
+                    <li>Zbadaj firmę - strona www, social media, ostatnie newsy</li>
+                    <li>Przeanalizuj ogłoszenie o pracę - przygotuj przykłady wymaganych umiejętności</li>
+                    <li>Przygotuj odpowiedzi na typowe pytania:</li>
+                    <ul>
+                        <li>"Opowiedz mi o sobie"</li>
+                        <li>"Dlaczego chcesz pracować u nas?"</li>
+                        <li>"Jakie są Twoje mocne i słabe strony?"</li>
+                        <li>"Opisz sytuację, gdy musiałeś rozwiązać trudny problem"</li>
+                    </ul>
+                    <li>Przygotuj pytania do rekrutera (np. o zespół, kulturę firmy, rozwój)</li>
+                    <li>Sprawdź dress code i przygotuj strój</li>
+                    <li>Jeśli online - sprawdź sprzęt, tło, oświetlenie</li>
+                </ul>
+
+                <h4 style="margin-top: 1rem;">Podczas rozmowy:</h4>
+                <ul>
+                    <li>Bądź punktualny (5-10 minut wcześniej)</li>
+                    <li>Mowa ciała - pewność siebie, kontakt wzrokowy, uśmiech</li>
+                    <li>Słuchaj uważnie pytań</li>
+                    <li>Odpowiadaj konkretnie, używaj metody STAR (Sytuacja-Task-Action-Result)</li>
+                    <li>Bądź szczery - nie kłam o umiejętnościach</li>
+                    <li>Pokaż entuzjazm i zainteresowanie</li>
+                </ul>
+
+                <h4 style="margin-top: 1rem;">Po rozmowie:</h4>
+                <ul>
+                    <li>Podziękuj za czas i możliwość rozmowy</li>
+                    <li>Wyślij e-mail podziękowania w ciągu 24h</li>
+                    <li>Jeśli nie dostałeś pracy - poproś o feedback</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="wsparcie">
+            <h2>🤝 Formy Wsparcia i Dofinansowania</h2>
+            
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Urząd Pracy - usługi i wsparcie</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Dostępne usługi:</h4>
+                        <ul>
+                            <li><strong>Doradztwo zawodowe</strong> - indywidualne konsultacje, testy predyspozycji</li>
+                            <li><strong>Pośrednictwo pracy</strong> - dostęp do ofert pracy</li>
+                            <li><strong>Szkolenia i kursy</strong> - finansowane z Funduszu Pracy</li>
+                            <li><strong>Staże zawodowe</strong> - 3-12 miesięcy u pracodawcy</li>
+                            <li><strong>Prace interwencyjne</strong> - refundacja wynagrodzenia pracodawcy (do 6 mies.)</li>
+                            <li><strong>Bonus na start</strong> - jednorazowe środki na podjęcie działalności (do 6-krotności przeciętnego wynagrodzenia)</li>
+                            <li><strong>Dotacje na rozpoczęcie działalności</strong> - do 6-krotności przeciętnego wynagrodzenia</li>
+                            <li><strong>Do refundacja kosztów wyposażenia stanowiska pracy</strong> - do 300% przeciętnego wynagrodzenia</li>
+                        </ul>
+                        <p><strong>Gdzie szukać:</strong> Powiatowe Urzędy Pracy (PUP) właściwe dla miejsca zamieszkania</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Programy rządowe i ministerialne</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Ministerstwo Rodziny i Polityki Społecznej:</h4>
+                        <ul>
+                            <li><strong>Program "Aktywni w regionie"</strong> - wsparcie dla osób 50+ i młodych bezrobotnych</li>
+                            <li><strong>Program "Praca dla młodych"</strong> - staże, szkolenia dla osób 18-29 lat</li>
+                            <li><strong>Program "Tarcza dla seniorów"</strong> - aktywizacja zawodowa osób 50+</li>
+                        </ul>
+
+                        <h4 style="margin-top: 1rem;">Ministerstwo Rozwoju i Technologii:</h4>
+                        <ul>
+                            <li><strong>Programy szkoleniowe w nowych technologiach</strong> - AI, cyberbezpieczeństwo, programowanie</li>
+                            <li><strong>Wsparcie przedsiębiorczości</strong> - dotacje, pożyczki dla startupów</li>
+                        </ul>
+
+                        <h4 style="margin-top: 1rem;">Fundusze Europejskie (FERS 2021-2027):</h4>
+                        <ul>
+                            <li>Szkolenia zawodowe i podnoszenie kwalifikacji</li>
+                            <li>Wsparcie osób zagrożonych wykluczeniem społecznym</li>
+                            <li>Programy aktywizacji dla grup defaworyzowanych</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Wsparcie dla osób z niepełnosprawnościami</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>PFRON (Państwowy Fundusz Rehabilitacji Osób Niepełnosprawnych):</h4>
+                        <ul>
+                            <li><strong>Do finansowanie kształcenia</strong> - studia, kursy zawodowe</li>
+                            <li><strong>Do finansowanie wyposażenia stanowiska pracy</strong></li>
+                            <li><strong>Dotacje na rozpoczęcie działalności</strong> - do 15-krotności przeciętnego wynagrodzenia</li>
+                            <li><strong>Wsparcie trenera pracy</strong></li>
+                            <li><strong>Asystent osoby z niepełnosprawnościami w miejscu pracy</strong></li>
+                        </ul>
+
+                        <h4 style="margin-top: 1rem;">Zakłady Aktywności Zawodowej (ZAZ):</h4>
+                        <ul>
+                            <li>Miejsca pracy dla osób z niepełnosprawnościami</li>
+                            <li>Szkolenia i rehabilitacja zawodowa</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Fundacje i organizacje pozarządowe</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Przykładowe organizacje oferujące wsparcie:</h4>
+                        <ul>
+                            <li><strong>Fundacja Rozwoju Systemu Edukacji</strong> - programy Erasmus+, mobilność zawodowa</li>
+                            <li><strong>Polska Fundacja Przedsiębiorczości</strong> - wsparcie MŚP, szkolenia</li>
+                            <li><strong>Fundacja im. Roberta Bootka</strong> - programy stypendialne i szkoleniowe</li>
+                            <li><strong>Stowarzyszenie WIOSNA</strong> - programy aktywizacji społecznej</li>
+                            <li><strong>Karuna Foundation</strong> - wsparcie osób w trudnej sytuacji życiowej</li>
+                            <li><strong>Caritas Polska</strong> - poradnictwo zawodowe, szkolenia</li>
+                        </ul>
+
+                        <div class="info-box">
+                            <strong>Wskazówka:</strong> Wiele fundacji oferuje darmowe szkolenia, mentoring i wsparcie w szukaniu pracy. 
+                            Sprawdź organizacje działające w Twoim regionie.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Wsparcie dla przedsiębiorców i freelancerów</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h4>Dotacje na start:</h4>
+                        <ul>
+                            <li><strong>Urząd Pracy</strong> - do 6-krotności przeciętnego wynagrodzenia (~43 000 zł)</li>
+                            <li><strong>PFRON</strong> - do 15-krotności dla osób z niepełnosprawnościami</li>
+                            <li><strong>Lokalna Grupa Działania (LGD)</strong> - dotacje na rozwój przedsiębiorczości na terenach wiejskich</li>
+                            <li><strong>Fundusze Europejskie</strong> - programy regionalne</li>
+                        </ul>
+
+                        <h4 style="margin-top: 1rem;">Pożyczki i gwarancje:</h4>
+                        <ul>
+                            <li><strong>Bank Gospodarstwa Krajowego (BGK)</strong> - pożyczki dla MŚP</li>
+                            <li><strong>Polska Agencja Rozwoju Przedsiębiorczości (PARP)</strong> - programy wsparcia</li>
+                            <li><strong>Fundusz Poręczeń Kredytowych</strong> - gwarancje dla nowych firm</li>
+                        </ul>
+
+                        <h4 style="margin-top: 1rem;">Ulgi podatkowe:</h4>
+                        <ul>
+                            <li><strong>Ulga na start</strong> - 6 mies. bez składek ZUS</li>
+                            <li><strong>Mały ZUS Plus</strong> - obniżone składki przez 2 lata</li>
+                            <li><strong>IP BOX</strong> - 5% podatek dla twórców oprogramowania</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="porownanie">
+            <h2>📊 Porównanie Branż i Zawodów</h2>
+            
+            <div class="card">
+                <h3>Najpopularniejsze zawody i średnie wynagrodzenia (2024)</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Branża/Zawód</th>
+                            <th>Średnie wynagrodzenie brutto</th>
+                            <th>Popyt na rynku</th>
+                            <th>Prognoza wzrostu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>IT / Programowanie</td>
+                            <td>12 000 - 25 000 zł</td>
+                            <td>🔥 Bardzo wysoki</td>
+                            <td>↗️ +15% rocznie</td>
+                        </tr>
+                        <tr>
+                            <td>Cyberbezpieczeństwo</td>
+                            <td>15 000 - 30 000 zł</td>
+                            <td>🔥 Bardzo wysoki</td>
+                            <td>↗️ +20% rocznie</td>
+                        </tr>
+                        <tr>
+                            <td>Medycyna / Zdrowie</td>
+                            <td>8 000 - 20 000 zł</td>
+                            <td>📈 Wysoki</td>
+                            <td>↗️ +10% rocznie</td>
+                        </tr>
+                        <tr>
+                            <td>Inżynieria / Produkcja</td>
+                            <td>7 000 - 15 000 zł</td>
+                            <td>📈 Wysoki</td>
+                            <td>→ +5% rocznie</td>
+                        </tr>
+                        <tr>
+                            <td>Finanse / Księgowość</td>
+                            <td>6 500 - 14 000 zł</td>
+                            <td>📊 Umiarkowany</td>
+                            <td>→ +3% rocznie</td>
+                        </tr>
+                        <tr>
+                            <td>Marketing / Sprzedaż</td>
+                            <td>5 500 - 12 000 zł</td>
+                            <td>📊 Umiarkowany</td>
+                            <td>↗️ +7% rocznie</td>
+                        </tr>
+                        <tr>
+                            <td>Logistyka / Transport</td>
+                            <td>5 000 - 10 000 zł</td>
+                            <td>📈 Wysoki</td>
+                            <td>↗️ +8% rocznie</td>
+                        </tr>
+                        <tr>
+                            <td>Budownictwo</td>
+                            <td>5 500 - 11 000 zł</td>
+                            <td>📈 Wysoki</td>
+                            <td>→ +4% rocznie</td>
+                        </tr>
+                        <tr>
+                            <td>Edukacja</td>
+                            <td>4 500 - 8 000 zł</td>
+                            <td>📊 Umiarkowany</td>
+                            <td>→ +2% rocznie</td>
+                        </tr>
+                        <tr>
+                            <td>Obsługa klienta / Call center</td>
+                            <td>4 000 - 6 500 zł</td>
+                            <td>📊 Umiarkowany</td>
+                            <td>↘️ -5% rocznie</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 1rem; color: var(--text-secondary); font-size: 0.9rem;">
+                    Źródło: Raporty płacowe Hays, Michael Page, Sedlak & Sedlak, GUS (2024)
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Umiejętności najbardziej poszukiwane w 2024-2025</h3>
+                <div class="chart-container">
+                    <div class="bar-chart" style="height: 250px;">
+                        <div class="bar" style="height: 90%;">90%<span class="bar-label">Kompetencje cyfrowe</span></div>
+                        <div class="bar" style="height: 85%;">85%<span class="bar-label">Rozwiązywanie problemów</span></div>
+                        <div class="bar" style="height: 80%;">80%<span class="bar-label">Praca zespołowa</span></div>
+                        <div class="bar" style="height: 75%;">75%<span class="bar-label">Krytyczne myślenie</span></div>
+                        <div class="bar" style="height: 70%;">70%<span class="bar-label">Elastyczność</span></div>
+                        <div class="bar" style="height: 65%;">65%<span class="bar-label">Kreatywność</span></div>
+                    </div>
+                    <p style="margin-top: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+                        Źródło: World Economic Forum, LinkedIn Economic Graph, raporty rekrutacyjne 2024
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Porównanie form zatrudnienia</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Cecha</th>
+                            <th>Umowa o pracę</th>
+                            <th>B2B / Samozatrudnienie</th>
+                            <th>Umowa zlecenie</th>
+                            <th>Umowa o dzieło</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Zabezpieczenie socjalne</strong></td>
+                            <td>✅ Pełne</td>
+                            <td>⚠️ Opcjonalne</td>
+                            <td>✅ Podstawowe</td>
+                            <td>❌ Brak</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Płatny urlop</strong></td>
+                            <td>✅ 20-26 dni</td>
+                            <td>❌ Brak</td>
+                            <td>❌ Brak</td>
+                            <td>❌ Brak</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Okres wypowiedzenia</strong></td>
+                            <td>✅ Zgodnie z KP</td>
+                            <td>✅ Zgodnie z umową</td>
+                            <td>✅ Zgodnie z umową</td>
+                            <td>❌ Brak</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Elastyczność</strong></td>
+                            <td>⚠️ Ograniczona</td>
+                            <td>✅ Duża</td>
+                            <td>✅ Średnia</td>
+                            <td>✅ Duża</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Obciążenia podatkowe</strong></td>
+                            <td>Średnie</td>
+                            <td>Niskie-średnie</td>
+                            <td>Średnie</td>
+                            <td>Niskie</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Odpowiedzialność</strong></td>
+                            <td>Niska</td>
+                            <td>Wysoka</td>
+                            <td>Niska</td>
+                            <td>Niska</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box">
+                <strong>📝 Uwaga:</strong> Powyższe dane mają charakter informacyjny i mogą się różnić w zależności od regionu, 
+                wielkości firmy, doświadczenia i indywidualnych negocjacji. Zawsze sprawdzaj aktualne oferty na portalach pracy 
+                i konsultuj się z doradcą zawodowym.
+            </div>
+        </section>
+
+        <section>
+            <h2>📚 Dodatkowe Zasoby</h2>
+            
+            <div class="card">
+                <h3>Oficjalne źródła informacji o rynku pracy:</h3>
+                <ul>
+                    <li><strong>Główny Urząd Statystyczny (GUS)</strong> - statystyki rynku pracy, demografia<br>
+                        <a href="https://stat.gov.pl" target="_blank">stat.gov.pl</a></li>
+                    <li><strong>Eurostat</strong> - dane porównywalne dla UE<br>
+                        <a href="https://ec.europa.eu/eurostat" target="_blank">ec.europa.eu/eurostat</a></li>
+                    <li><strong>Ministerstwo Rodziny i Polityki Społecznej</strong> - programy wsparcia<br>
+                        <a href="https://www.gov.pl/web/rodzina" target="_blank">gov.pl/web/rodzina</a></li>
+                    <li><strong>Publiczne Służby Zatrudnienia</strong> - oferty pracy, doradztwo<br>
+                        <a href="https://www.praca.gov.pl" target="_blank">praca.gov.pl</a></li>
+                    <li><strong>Narodowy Bank Polski (NBP)</strong> - dane ekonomiczne, prognozy<br>
+                        <a href="https://www.nbp.pl" target="_blank">nbp.pl</a></li>
+                    <li><strong>PARP (Polska Agencja Rozwoju Przedsiębiorczości)</strong> - wsparcie biznesu<br>
+                        <a href="https://www.parp.gov.pl" target="_blank">parp.gov.pl</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Portale z ofertami pracy:</h3>
+                <ul>
+                    <li><strong>Pracuj.pl</strong> - największy portal pracy w Polsce</li>
+                    <li><strong>OLX Praca</strong> - oferty dla różnych branż i poziomów</li>
+                    <li><strong>LinkedIn</strong> - networking i oferty dla specjalistów</li>
+                    <li><strong>Indeed</strong> - agregator ofert pracy</li>
+                    <li><strong>JustJoin.it</strong> - oferty IT i tech</li>
+                    <li><strong>No Fluff Jobs</strong> - oferty IT z widełkami płacowymi</li>
+                    <li><strong>RocketJobs</strong> - oferty dla specjalistów i managerów</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="author-info">
+                <p><strong>Autor:</strong> Damian Kita</p>
+                <p><a href="https://linktr.ee/kitadamian" target="_blank">🔗 linktr.ee/kitadamian</a></p>
+            </div>
+            
+            <div class="source-list">
+                <p><strong>Źródła danych:</strong> GUS, Eurostat, Ministerstwo Rodziny i Polityki Społecznej, 
+                raporty rynkowe Hays, Michael Page, Sedlak & Sedlak, World Economic Forum (2024-2025)</p>
+                <p style="margin-top: 1rem;">© 2025 Portal Analityczny Rynku Pracy. Wszystkie prawa zastrzeżone.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+                    Informacje zawarte na stronie mają charakter edukacyjny i informacyjny. 
+                    Przed podjęciem decyzji skonsultuj się z doradcą zawodowym lub specjalistą.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btn = document.querySelector('.theme-toggle');
+            
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+                btn.textContent = '🌙 Tryb ciemny';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                btn.textContent = '☀️ Tryb jasny';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load theme from localStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.querySelector('.theme-toggle').textContent = '☀️ Tryb jasny';
+            }
+        });
+
+        // Tabs
+        function openTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            const tabButtons = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Accordion
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('span:last-child');
+            
+            content.classList.toggle('active');
+            icon.textContent = content.classList.contains('active') ? '▲' : '▼';
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
